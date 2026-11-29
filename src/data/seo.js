@@ -13,7 +13,7 @@ import { AGENCY_NAME } from "./site.js";
 export const pageSeo = {
   home: {
     title: `Virtual Assistant Agency | ${AGENCY_NAME}`,
-    description: "Managed virtual assistant agency for small businesses in the US and UK. Remote VAs, executive assistants, lead follow-up, social media and GoHighLevel CRM.",
+    description: "Managed virtual assistant agency for businesses in the US and UK. Remote VAs, executive assistants, lead follow-up, social media and GoHighLevel CRM.",
     fullTitle: true, // do not append the agency name again
   },
   services: {
@@ -22,7 +22,7 @@ export const pageSeo = {
   },
   industries: {
     title: "Virtual Assistants by Industry",
-    description: "Remote VA support for small businesses: creative studios, real estate, professional services, health and wellness, e-commerce stores and startups.",
+    description: "Remote VA support for businesses: creative studios, real estate, professional services, health and wellness, e-commerce stores and startups.",
   },
   howItWorks: {
     title: "How Our Managed VA Service Works",
@@ -34,7 +34,7 @@ export const pageSeo = {
   },
   about: {
     title: "About Our Virtual Assistant Agency",
-    description: `${AGENCY_NAME} is a managed virtual assistant agency providing trained, vetted remote VAs and specialists to small businesses in the US and UK.`,
+    description: `${AGENCY_NAME} is a managed virtual assistant agency providing trained, vetted remote VAs and specialists to businesses in the US and UK.`,
   },
   careers: {
     title: "Remote Virtual Assistant Jobs",
@@ -42,7 +42,7 @@ export const pageSeo = {
   },
   blog: {
     title: "Delegation & Productivity Blog",
-    description: "Practical guides for small business owners on delegation, working with a virtual assistant, systems and growth. New posts every week.",
+    description: "Practical guides for business owners on delegation, working with a virtual assistant, systems and growth. New posts every week.",
   },
   faq: {
     title: "Virtual Assistant FAQs",

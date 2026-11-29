@@ -31,7 +31,7 @@ export const painPoints = {
 /** Plain summary at the top of /services, so people and AI tools can see what we do at a glance. */
 export const servicesSummary = {
   title: "What we do",
-  text: `${AGENCY_NAME} provides remote virtual assistants and digital specialists to small businesses in the United States, the United Kingdom and worldwide. We handle admin, inbox and calendar management, lead follow-up and appointment setting, social media, Meta ads, CRM setup and automation in GoHighLevel, HubSpot, Airtable or whichever CRM you use, e-commerce support, and websites. Every client gets a dedicated assistant, managed by our team, with plans from ${plans[0].price} a month.`,
+  text: `${AGENCY_NAME} provides remote virtual assistants and digital specialists to businesses in the United States, the United Kingdom and worldwide. We handle admin, inbox and calendar management, lead follow-up and appointment setting, social media, Meta ads, CRM setup and automation in GoHighLevel, HubSpot, Airtable or whichever CRM you use, e-commerce support, and websites. Every client gets a dedicated assistant, managed by our team, with plans from ${plans[0].price} a month.`,
 };
 
 export const servicesIntro = {

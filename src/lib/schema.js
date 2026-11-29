@@ -57,7 +57,7 @@ export function siteGraph() {
       url: absoluteUrl("/"),
       image: absoluteUrl(site.ogImage),
       logo: absoluteUrl(site.logo.src),
-      description: `${AGENCY_NAME} is a managed virtual assistant agency. It provides remote virtual assistants, executive assistants and digital specialists to small businesses in the United States and United Kingdom. ${site.hours}`,
+      description: `${AGENCY_NAME} is a managed virtual assistant agency. It provides remote virtual assistants, executive assistants and digital specialists to businesses in the United States and United Kingdom. ${site.hours}`,
       email: site.email,
       ...(site.whatsapp?.number ? { telephone: `+${site.whatsapp.number}` } : {}),
       areaServed,

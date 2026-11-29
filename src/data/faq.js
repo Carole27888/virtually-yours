@@ -62,7 +62,7 @@ export const faqs = [
   },
   {
     q: "Who do you work with?",
-    a: "We work with busy business owners, founders and small teams, including creative studios and wedding photographers, real estate professionals, professional services firms, health and wellness businesses, e-commerce stores and startups. If your industry is not listed, we can still help.",
+    a: "We work with busy business owners, founders and teams, including creative studios and wedding photographers, real estate professionals, professional services firms, health and wellness businesses, e-commerce stores and startups. If your industry is not listed, we can still help.",
   },
   {
     q: "Where is your team based?",

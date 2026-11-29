@@ -28,7 +28,7 @@ export const services = [
     whoFor: [
       "Founders and CEOs whose inbox runs their day",
       "Busy professionals juggling clients, meetings and travel",
-      "Small teams that need admin support without a full-time hire",
+      "Teams that need admin support without a full-time hire",
     ],
     process: [
       { title: "Map your week", text: "We look at where your hours go and agree which tasks move to your assistant first." },
