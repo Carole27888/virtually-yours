@@ -3,7 +3,7 @@ import { Clock, Globe, Mail } from "lucide-react";
 import Logo from "../ui/Logo.jsx";
 import { Container } from "../ui/Section.jsx";
 import { SafeLink, Text } from "../ui/Placeholder.jsx";
-import { FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, WhatsAppIcon, XIcon } from "../../lib/icons.jsx";
+import { FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, WhatsAppIcon } from "../../lib/icons.jsx";
 import { AGENCY_NAME, footerNav, isPlaceholder, site, whatsappUrl } from "../../data/site.js";
 import { services } from "../../data/services.js";
 
@@ -15,7 +15,6 @@ const socials = [
   { label: "Facebook", href: site.socials.facebook, Icon: FacebookIcon, color: "#1877F2" },
   { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedInIcon, color: "#0A66C2" },
   { label: "TikTok", href: site.socials.tiktok, Icon: TikTokIcon },
-  { label: "X", href: site.socials.x, Icon: XIcon, color: "#000000" },
 ].filter((s) => s.href);
 
 function FooterColumn({ title, links }) {

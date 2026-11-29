@@ -55,7 +55,6 @@ export const site = {
     facebook: "[FACEBOOK]",
     linkedin: "[LINKEDIN]",
     tiktok: "[TIKTOK]",
-    x: "[X]",
   },
 
   // Formspree endpoints. Create two forms at https://formspree.io and paste the URLs here.
