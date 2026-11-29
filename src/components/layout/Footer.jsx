@@ -10,11 +10,12 @@ import { services } from "../../data/services.js";
 // Social links still set to a [PLACEHOLDER] show dimmed and are not clickable.
 // A link set to null is left out.
 const socials = [
+  // color: each network's own brand colour (Instagram and TikTok draw their own).
   { label: "Instagram", href: site.socials.instagram, Icon: InstagramIcon },
-  { label: "Facebook", href: site.socials.facebook, Icon: FacebookIcon },
-  { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedInIcon },
+  { label: "Facebook", href: site.socials.facebook, Icon: FacebookIcon, color: "#1877F2" },
+  { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedInIcon, color: "#0A66C2" },
   { label: "TikTok", href: site.socials.tiktok, Icon: TikTokIcon },
-  { label: "X", href: site.socials.x, Icon: XIcon },
+  { label: "X", href: site.socials.x, Icon: XIcon, color: "#000000" },
 ].filter((s) => s.href);
 
 function FooterColumn({ title, links }) {
@@ -70,14 +71,16 @@ export default function Footer() {
               </li>
             </ul>
             <ul className="mt-6 flex gap-3" aria-label="Social media">
-              {socials.map(({ label, href, Icon }) => (
+              {socials.map(({ label, href, Icon, color }) => (
                 <li key={label}>
                   <SafeLink
                     href={href}
                     aria-label={isPlaceholder(href) ? `${label} (coming soon)` : label}
-                    className="flex size-10 items-center justify-center rounded-full border border-white/10 text-primary-200 transition hover:border-accent-400 hover:text-accent-300"
+                    placeholderClassName=""
+                    style={{ color }}
+                    className="flex size-10 items-center justify-center rounded-full bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                   >
-                    <Icon className="size-4" />
+                    <Icon className="size-5" brand />
                   </SafeLink>
                 </li>
               ))}

@@ -35,14 +35,15 @@ export function Text({ children }) {
  * A link that becomes plain, non-clickable text while its URL is still
  * a [PLACEHOLDER].
  */
-export function SafeLink({ href, children, className = "", ...rest }) {
+export function SafeLink({ href, children, className = "", placeholderClassName = "opacity-50", ...rest }) {
   if (isPlaceholder(href)) {
     return (
       <span
-        className={`${className} cursor-default opacity-50`}
+        className={`${className} cursor-default ${placeholderClassName}`}
         title="Coming soon"
         role={rest["aria-label"] ? "img" : undefined}
         aria-label={rest["aria-label"]}
+        style={rest.style}
       >
         {children}
       </span>
