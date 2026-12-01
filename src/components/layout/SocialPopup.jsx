@@ -1,17 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { X } from "lucide-react";
-import { SocialIcons, liveSocials } from "../ui/SocialLinks.jsx";
-import { AGENCY_NAME } from "../../data/site.js";
+import { SocialIcons, socials } from "../ui/SocialLinks.jsx";
 
 /**
- * "Follow us" pop-up with the social icons.
+ * Small "Follow us" card in the bottom-right corner, just above the
+ * WhatsApp button.
  *
- * - Appears a few seconds after a visitor lands, so it never blocks the
- *   page straight away (Google penalises pop-ups that cover content on arrival).
+ * - Appears a few seconds after a visitor lands and does not block the page.
  * - Once closed, or once a link is clicked, it stays hidden for that visitor
  *   for HIDE_DAYS.
- * - Only shows networks that have a real link, and does not show at all
- *   until at least one does.
+ * - Shows every network in src/data/site.js. One still set to a
+ *   [PLACEHOLDER] shows but is not clickable until its link is added.
  */
 const DELAY_MS = 6000;
 const HIDE_DAYS = 14;
@@ -36,28 +35,19 @@ function rememberClosed() {
 
 export default function SocialPopup() {
   const [open, setOpen] = useState(false);
-  const dialogRef = useRef(null);
 
   // Decide after the page has loaded in the browser (never during prerender).
   useEffect(() => {
-    if (!liveSocials.length || recentlyClosed()) return;
+    if (!socials.length || recentlyClosed()) return;
     const t = setTimeout(() => setOpen(true), DELAY_MS);
     return () => clearTimeout(t);
   }, []);
 
   useEffect(() => {
     if (!open) return;
-    const previous = document.activeElement;
-    dialogRef.current?.focus();
     const onKey = (e) => e.key === "Escape" && close();
     document.addEventListener("keydown", onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-      previous?.focus?.();
-    };
+    return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
   function close() {
@@ -68,31 +58,22 @@ export default function SocialPopup() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center p-4 sm:items-center" role="presentation">
-      <div className="absolute inset-0 bg-ink-950/50 backdrop-blur-sm motion-safe:animate-[fade-in_200ms_ease-out]" onClick={close} />
-      <div
-        ref={dialogRef}
-        tabIndex={-1}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="social-popup-title"
-        className="relative w-full max-w-sm rounded-3xl bg-white p-8 text-center shadow-2xl outline-none motion-safe:animate-[pop-in_250ms_ease-out]"
+    <aside
+      aria-labelledby="social-popup-title"
+      className="fixed right-4 bottom-24 z-40 w-[calc(100%-2rem)] max-w-xs rounded-2xl bg-white p-4 pr-10 shadow-xl ring-1 ring-black/5 motion-safe:animate-[pop-in_250ms_ease-out] sm:right-6 sm:bottom-28"
+    >
+      <button
+        type="button"
+        onClick={close}
+        aria-label="Close"
+        className="absolute top-2 right-2 flex size-8 items-center justify-center rounded-full text-ink-600 transition hover:bg-paper-200 hover:text-ink-950"
       >
-        <button
-          type="button"
-          onClick={close}
-          aria-label="Close"
-          className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full text-ink-600 transition hover:bg-paper-200 hover:text-ink-950"
-        >
-          <X className="size-5" aria-hidden="true" />
-        </button>
-        <p className="eyebrow">Stay in touch</p>
-        <h2 id="social-popup-title" className="mt-3 text-2xl font-bold text-ink-950">
-          Follow {AGENCY_NAME}
-        </h2>
-        <p className="mt-3 text-ink-700">Practical tips on delegation, systems and getting your time back.</p>
-        <SocialIcons items={liveSocials} className="mt-6 justify-center" iconClassName="size-14" onClick={close} />
-      </div>
-    </div>
+        <X className="size-4" aria-hidden="true" />
+      </button>
+      <p id="social-popup-title" className="text-sm font-semibold text-ink-950">
+        Follow us for tips and updates
+      </p>
+      <SocialIcons className="mt-3" iconClassName="size-9" onClick={close} />
+    </aside>
   );
 }
