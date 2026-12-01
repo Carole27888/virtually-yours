@@ -1,5 +1,5 @@
 import { SafeLink } from "./Placeholder.jsx";
-import { FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon } from "../../lib/icons.jsx";
+import { FacebookIcon, InstagramIcon, LinkedInIcon, RedditIcon, TikTokIcon } from "../../lib/icons.jsx";
 import { isPlaceholder, site } from "../../data/site.js";
 
 /**
@@ -13,6 +13,7 @@ export const socials = [
   { label: "Facebook", href: site.socials.facebook, Icon: FacebookIcon, color: "#1877F2" },
   { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedInIcon, color: "#0A66C2" },
   { label: "TikTok", href: site.socials.tiktok, Icon: TikTokIcon },
+  { label: "Reddit", href: site.socials.reddit, Icon: RedditIcon, color: "#FF4500" },
 ].filter((s) => s.href);
 
 /** Networks that have a real link. */
