@@ -4,6 +4,7 @@ import Header from "./Header.jsx";
 import Footer from "./Footer.jsx";
 import CtaBanner from "../sections/CtaBanner.jsx";
 import WhatsAppButton from "./WhatsAppButton.jsx";
+import SocialPopup from "./SocialPopup.jsx";
 
 /** Scrolls to the top on page change, or to #anchor when the URL has one. */
 function ScrollManager() {
@@ -40,6 +41,7 @@ export default function Layout() {
       {!hideCta && <CtaBanner />}
       <Footer />
       <WhatsAppButton />
+      <SocialPopup />
     </>
   );
 }

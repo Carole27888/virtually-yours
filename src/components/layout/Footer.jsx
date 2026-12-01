@@ -3,19 +3,11 @@ import { Clock, Globe, Mail } from "lucide-react";
 import Logo from "../ui/Logo.jsx";
 import { Container } from "../ui/Section.jsx";
 import { SafeLink, Text } from "../ui/Placeholder.jsx";
-import { FacebookIcon, InstagramIcon, LinkedInIcon, TikTokIcon, WhatsAppIcon } from "../../lib/icons.jsx";
+import { WhatsAppIcon } from "../../lib/icons.jsx";
+import { SocialIcons } from "../ui/SocialLinks.jsx";
 import { AGENCY_NAME, footerNav, isPlaceholder, site, whatsappUrl } from "../../data/site.js";
 import { services } from "../../data/services.js";
 
-// Social links still set to a [PLACEHOLDER] show dimmed and are not clickable.
-// A link set to null is left out.
-const socials = [
-  // color: each network's own brand colour (Instagram and TikTok draw their own).
-  { label: "Instagram", href: site.socials.instagram, Icon: InstagramIcon },
-  { label: "Facebook", href: site.socials.facebook, Icon: FacebookIcon, color: "#1877F2" },
-  { label: "LinkedIn", href: site.socials.linkedin, Icon: LinkedInIcon, color: "#0A66C2" },
-  { label: "TikTok", href: site.socials.tiktok, Icon: TikTokIcon },
-].filter((s) => s.href);
 
 function FooterColumn({ title, links }) {
   return (
@@ -69,21 +61,7 @@ export default function Footer() {
                 {site.hours}
               </li>
             </ul>
-            <ul className="mt-6 flex gap-3" aria-label="Social media">
-              {socials.map(({ label, href, Icon, color }) => (
-                <li key={label}>
-                  <SafeLink
-                    href={href}
-                    aria-label={isPlaceholder(href) ? `${label} (coming soon)` : label}
-                    placeholderClassName=""
-                    style={{ color }}
-                    className="flex size-10 items-center justify-center rounded-full bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-                  >
-                    <Icon className="size-5" brand />
-                  </SafeLink>
-                </li>
-              ))}
-            </ul>
+            <SocialIcons className="mt-6" />
           </div>
 
           <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
