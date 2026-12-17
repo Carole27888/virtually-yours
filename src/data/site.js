@@ -53,9 +53,9 @@ export const site = {
   socials: {
     instagram: "https://www.instagram.com/virtually_handled_co/",
     facebook: "https://www.facebook.com/people/Virtually-Handled-Co/61596714701938/",
-    linkedin: "[LINKEDIN]",
+    // linkedin: "[LINKEDIN]", // hidden until we have the link
     tiktok: "https://www.tiktok.com/@virtuallyyours3",
-    reddit: "[REDDIT]",
+    // reddit: "[REDDIT]", // hidden until we have the link
   },
 
   // Formspree endpoints. Create two forms at https://formspree.io and paste the URLs here.
