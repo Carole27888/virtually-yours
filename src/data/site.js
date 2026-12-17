@@ -51,8 +51,8 @@ export const site = {
   // Icons still set to a [PLACEHOLDER] show dimmed and are not clickable.
   // Set a link to null to remove that icon completely.
   socials: {
-    instagram: "[INSTAGRAM]",
-    facebook: "[FACEBOOK]",
+    instagram: "https://www.instagram.com/virtually_handled_co/",
+    facebook: "https://www.facebook.com/people/Virtually-Handled-Co/61596714701938/",
     linkedin: "[LINKEDIN]",
     tiktok: "https://www.tiktok.com/@virtuallyyours3",
     reddit: "[REDDIT]",
