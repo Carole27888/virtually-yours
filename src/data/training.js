@@ -2,8 +2,8 @@
  * VA TRAINING PAGE (/training)
  * --------------------------------------------------------------
  * All the copy for the training page. Edit the text here and the
- * page updates. The application form sends to Formspree: paste the
- * form's link into `forms.training` in src/data/site.js.
+ * page updates. Applications go through a Google Form: paste its link
+ * into `forms.trainingGoogleForm` in src/data/site.js.
  */
 
 export const trainingHero = {
@@ -75,8 +75,8 @@ export const applyCopy = {
   title: "Apply for Cohort 1",
   text: "Fill this in and we will reach out with the next steps. Only 50 spots.",
   submit: "Apply now",
-  experienceOptions: ["Complete beginner", "Some VA experience", "Already working as a VA"],
-  certificateOptions: ["Yes", "No", "Not sure yet"],
+  formNote: "The form opens in a new tab and takes about 2 minutes.",
+  alreadyApplied: "Already applied?",
   success: "Thank you! Your application is in. Tap below to get your payment details on WhatsApp and secure your spot.",
   whatsappLabel: "Continue on WhatsApp",
   whatsappUrl:

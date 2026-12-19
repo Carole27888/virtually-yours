@@ -1,8 +1,10 @@
-import { Award, CalendarDays, Check, ChevronDown, Clock, ListChecks, Users } from "lucide-react";
+import { Award, CalendarDays, Check, ChevronDown, Clock, ExternalLink, ListChecks, Users } from "lucide-react";
 import Seo from "../components/Seo.jsx";
 import Reveal from "../components/ui/Reveal.jsx";
 import { Container } from "../components/ui/Section.jsx";
-import TrainingForm from "../components/forms/TrainingForm.jsx";
+import { SafeLink } from "../components/ui/Placeholder.jsx";
+import { WhatsAppIcon } from "../lib/icons.jsx";
+import { site } from "../data/site.js";
 import { pageMeta } from "../lib/seo.js";
 import {
   applyCopy,
@@ -203,8 +205,30 @@ export default function Training() {
         <Container>
           <div className="mx-auto max-w-2xl">
             <Heading title={applyCopy.title} text={applyCopy.text} center />
-            <div className="mt-10 rounded-3xl border border-ink-200 bg-white p-5 sm:p-10">
-              <TrainingForm />
+            <div className="mt-10 rounded-3xl border border-ink-200 bg-white p-6 text-center sm:p-10">
+              <SafeLink
+                href={site.forms.trainingGoogleForm}
+                placeholderClassName="opacity-50"
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand-500 px-8 py-3.5 text-base font-semibold text-white transition hover:bg-brand-600 sm:w-auto"
+              >
+                {applyCopy.submit}
+                <ExternalLink className="size-4" aria-hidden="true" />
+              </SafeLink>
+              <p className="mt-4 text-sm text-ink-600">{applyCopy.formNote}</p>
+
+              <div className="mt-8 border-t border-ink-200 pt-8">
+                <p className="font-semibold text-ink-950">{applyCopy.alreadyApplied}</p>
+                <a
+                  href={applyCopy.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-full border border-ink-300 bg-white px-7 py-3 font-semibold text-ink-950 transition hover:border-ink-950 sm:w-auto"
+                >
+                  <WhatsAppIcon className="size-5" />
+                  {applyCopy.whatsappLabel}
+                </a>
+                <p className="mt-3 text-sm text-ink-600">{applyCopy.whatsappNote}</p>
+              </div>
             </div>
           </div>
         </Container>
