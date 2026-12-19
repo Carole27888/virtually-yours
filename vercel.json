@@ -1,5 +1,18 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "crons": [{ "path": "/api/rebuild", "schedule": "0 3 * * *" }]
+  "crons": [{ "path": "/api/rebuild", "schedule": "0 3 * * *" }],
+  "rewrites": [{ "source": "/verify/:id", "destination": "/api/verify-page?id=:id" }],
+  "functions": {
+    "api/**/*.js": { "includeFiles": "server/assets/**" }
+  },
+  "headers": [
+    {
+      "source": "/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
 }

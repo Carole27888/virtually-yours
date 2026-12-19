@@ -49,6 +49,19 @@ export const pageSeo = {
     imageHeight: 630,
     imageAlt: "VA Training by Virtually Handled Co. Cohort 1 starts 11 January 2027",
   },
+  verify: {
+    title: "Verify a Certificate",
+    description: "Check that a Virtually Handled Co. VA Training certificate is genuine. Enter the certificate ID, for example VH-2027-0014.",
+    image: "/images/og-verify.jpg",
+    imageWidth: 1200,
+    imageHeight: 630,
+    imageAlt: "Virtually Handled Co. certificate verification",
+  },
+  admin: {
+    title: "Admin",
+    description: "Private admin page.",
+    noindex: true,
+  },
   blog: {
     title: "Delegation & Productivity Blog",
     description: "Practical guides for business owners on delegation, working with a virtual assistant, systems and growth. New posts every week.",

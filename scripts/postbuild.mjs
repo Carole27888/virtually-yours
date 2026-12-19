@@ -134,10 +134,11 @@ ${routes
 `;
 await writeFile(join(dist, "sitemap.xml"), sitemap);
 
-// 3b. robots.txt: everything is open to search engines and AI tools.
+// 3b. robots.txt: everything is open to search engines and AI tools,
+// except the private admin page and the server functions.
 await writeFile(
   join(dist, "robots.txt"),
-  `User-agent: *\nAllow: /\n\nSitemap: ${absoluteUrl("/sitemap.xml")}\n`,
+  `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${absoluteUrl("/sitemap.xml")}\n`,
 );
 
 // 3c. RSS feed of the latest posts.

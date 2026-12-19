@@ -24,7 +24,8 @@ function ScrollManager() {
 export default function Layout() {
   const { pathname } = useLocation();
   // The client "book a call" banner does not fit the contact or training pages.
-  const hideCta = pathname.startsWith("/contact") || pathname.startsWith("/training");
+  const isAdmin = pathname.startsWith("/admin");
+  const hideCta = pathname.startsWith("/contact") || pathname.startsWith("/training") || isAdmin;
 
   return (
     <>
@@ -42,7 +43,7 @@ export default function Layout() {
       {!hideCta && <CtaBanner />}
       <Footer />
       <WhatsAppButton />
-      <SocialPopup />
+      {!isAdmin && <SocialPopup />}
     </>
   );
 }

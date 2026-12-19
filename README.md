@@ -257,13 +257,51 @@ Every push to GitHub redeploys the site automatically.
 - The default share image is `public/og-image.png` (1200 x 630). Blog posts use their cover
   photo.
 
+## 8. VA Training certificates
+
+Students sit the final exam as a Google Forms quiz. Each submission is sent to the website,
+which stores it, emails the student their result, and lists passes on **/admin** for you to
+approve. Approving creates the certificate (ID like `VH-2027-0014`), a PDF, and emails it.
+Anyone can check a certificate at **/verify** (or by scanning its QR code).
+
+**How it fits together**
+
+| Part | Where |
+| --- | --- |
+| Final exam (questions, answer key, marking) | Google Forms quiz, set up by `server/google-forms-exam.gs` |
+| Attempts, certificates, settings | Supabase Postgres (tables in `server/schema.sql`) |
+| Issue, correct, revoke, resend, pass mark, cohort | `/admin` (password: `ADMIN_PASSWORD`) |
+| Public check | `/verify` and `/verify/VH-2027-0014` |
+| Certificate PDF | drawn on request by `server/certificate-pdf.js` (never stored, so a corrected name is always current) |
+| Emails | sent from info@ through Truehost SMTP (`server/mail.js`) |
+
+**Environment variables (Vercel > Settings > Environment Variables)**
+
+| Name | What it is |
+| --- | --- |
+| `DATABASE_URL` | Supabase > Connect > Transaction pooler connection string (port 6543), with your database password in it |
+| `ADMIN_PASSWORD` | the password for /admin (at least 12 characters) |
+| `ADMIN_SESSION_SECRET` | any random text, at least 32 characters (signs the admin login cookie) |
+| `EXAM_WEBHOOK_SECRET` | any random text; paste the same value into the exam's Apps Script |
+| `SMTP_HOST` / `SMTP_PORT` | `workplace.truehost.cloud` / `465` |
+| `SMTP_USER` / `SMTP_PASS` | `info@virtuallyhandledco.com` and its mailbox password |
+
+**Signature:** to add a handwritten signature to the certificate, save it as
+`server/assets/signature.png` (transparent background).
+
+**Testing locally:** `npm run build`, start a Postgres database, load `server/schema.sql`,
+set the variables above (use `MAIL_DEV_DIR=/some/folder` instead of the SMTP ones to save
+emails as files) and run `npm run dev:api`.
+
 ---
 
 ## Project structure
 
 ```
 ├── index.html               HTML shell (default meta tags between the seo markers)
-├── vercel.json              clean URLs (unknown addresses get 404.html)
+├── vercel.json              clean URLs, /verify/:id rewrite, daily rebuild cron
+├── api/                     server functions (rebuild, exam results, verify, admin, PDFs)
+├── server/                  server-only code: database, certificate PDF, email, schema.sql
 ├── scripts/postbuild.mjs    prerendered pages, structured data, sitemap, robots, RSS, llms.txt
 ├── public/                  favicon, share image, images
 └── src/
