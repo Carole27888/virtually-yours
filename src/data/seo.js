@@ -41,7 +41,7 @@ export const pageSeo = {
     description: "Join our remote team of virtual assistants, executive assistants and specialists. See open roles, requirements and benefits, and apply online.",
   },
   training: {
-    title: "VA Training | Virtually Handled Co",
+    title: "Virtual Assistant Training for Beginners | Virtually Handled Co",
     fullTitle: true,
     description: "Online virtual assistant training for beginners. 2 weeks, 10 modules, practical tasks and a Canva portfolio. Starts 11 January 2027. Only 50 spots.",
     image: "/images/og-training.jpg",
