@@ -151,5 +151,39 @@ export const servicePage = (s) => ({
   serviceType: s.title,
 });
 
+/** The VA Training page: Course details for Google's course listings. */
+export const trainingCoursePage = (course, topics) => ({
+  "@type": "Course",
+  "@id": absoluteUrl("/training#course"),
+  name: course.name,
+  description: course.description,
+  url: absoluteUrl("/training"),
+  provider: { "@id": ORG_ID },
+  inLanguage: "en",
+  educationalLevel: "Beginner",
+  teaches: topics,
+  offers: {
+    "@type": "Offer",
+    category: "Paid",
+    price: course.price,
+    priceCurrency: course.currency,
+    availability: "https://schema.org/LimitedAvailability",
+    url: absoluteUrl("/training#apply"),
+  },
+  hasCourseInstance: {
+    "@type": "CourseInstance",
+    courseMode: "Online",
+    startDate: course.startDate,
+    courseWorkload: `PT${course.days * course.hoursPerDay}H`,
+    courseSchedule: {
+      "@type": "Schedule",
+      duration: `PT${course.hoursPerDay}H`,
+      repeatFrequency: "Daily",
+      repeatCount: course.days,
+      startDate: course.startDate,
+    },
+  },
+});
+
 /** Wraps nodes in one JSON-LD document. */
 export const jsonLd = (nodes) => ({ "@context": "https://schema.org", "@graph": nodes });

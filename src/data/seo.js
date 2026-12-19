@@ -43,7 +43,7 @@ export const pageSeo = {
   training: {
     title: "VA Training | Virtually Handled Co",
     fullTitle: true,
-    description: "Beginner-friendly virtual assistant training. 2 weeks, 10 modules, practical tasks. Cohort 1 starts Monday, 11 January 2027. Only 50 spots.",
+    description: "Online virtual assistant training for beginners. 2 weeks, 10 modules, practical tasks and a Canva portfolio. Starts 11 January 2027. Only 50 spots.",
     image: "/images/og-training.jpg",
     imageWidth: 1200,
     imageHeight: 630,

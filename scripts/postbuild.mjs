@@ -19,7 +19,8 @@ import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { MAX_DESCRIPTION, MAX_TITLE, allRoutes, absoluteUrl, pageMeta, resolveMeta } from "../src/lib/seo.js";
-import { faqPage, jsonLd, servicePage, siteGraph } from "../src/lib/schema.js";
+import { faqPage, jsonLd, servicePage, siteGraph, trainingCoursePage } from "../src/lib/schema.js";
+import { curriculum, format as trainingFormat, trainingCourse, trainingFaqs, trainingHero } from "../src/data/training.js";
 import { AGENCY_NAME, site } from "../src/data/site.js";
 import { MIN_WORDS, blogIntro, buildPosts } from "../src/data/blog.js";
 import { faqs } from "../src/data/faq.js";
@@ -50,6 +51,10 @@ const scriptJson = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
 function schemaFor(route) {
   const nodes = siteGraph();
   if (route.path === "/faq") nodes.push(faqPage(faqs, "/faq"));
+  if (route.path === "/training") {
+    nodes.push(trainingCoursePage(trainingCourse, curriculum.items));
+    nodes.push(faqPage(trainingFaqs, "/training"));
+  }
   const service = services.find((s) => route.path === `/services/${s.slug}`);
   if (service) {
     nodes.push(servicePage(service));
@@ -204,6 +209,14 @@ Full details: ${absoluteUrl("/pricing")}
 
 ${processSteps.map((s, i) => `${i + 1}. ${s.title}: ${s.summary}`).join("\n")}
 
+## VA Training (for people who want to become virtual assistants)
+
+${trainingHero.title}. ${trainingHero.text} ${trainingHero.badges.join(". ")}.
+
+What it covers: ${curriculum.items.join("; ")}.
+Format: ${trainingFormat.items.map((i) => i.text).join("; ")}.
+Details and applications: ${absoluteUrl("/training")}
+
 ## Frequently asked questions
 
 ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
@@ -219,6 +232,7 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 - [FAQ](${absoluteUrl("/faq")})
 - [Blog](${absoluteUrl("/blog")})
 - [Careers](${absoluteUrl("/careers")})
+- [VA Training](${absoluteUrl("/training")})
 - [Contact and booking](${absoluteUrl("/contact")})
 
 ## Recent blog posts

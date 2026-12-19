@@ -6,6 +6,21 @@
  * into `forms.trainingGoogleForm` in src/data/site.js.
  */
 
+/**
+ * Facts for search engines (structured data in the page's HTML).
+ * Keep these in step with the copy below when the next cohort opens.
+ */
+export const trainingCourse = {
+  name: "Virtual Assistant Training for Beginners",
+  description:
+    "A practical, beginner-friendly online virtual assistant training: inbox and calendar management, everyday VA tools, client communication, a Canva portfolio with samples, and how to find clients.",
+  startDate: "2027-01-11",
+  days: 10,
+  hoursPerDay: 2,
+  price: 40,
+  currency: "USD",
+};
+
 export const trainingHero = {
   eyebrow: "VA Training · Cohort 1",
   title: "Become a virtual assistant this January",
