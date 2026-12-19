@@ -269,7 +269,7 @@ Anyone can check a certificate at **/verify** (or by scanning its QR code).
 | Part | Where |
 | --- | --- |
 | Final exam (questions, answer key, marking) | Google Forms quiz, set up by `server/google-forms-exam.gs` |
-| Attempts, certificates, settings | Supabase Postgres (tables in `server/schema.sql`) |
+| Attempts, certificates, settings | Neon Postgres, added through Vercel > Storage (tables in `server/schema.sql`) |
 | Issue, correct, revoke, resend, pass mark, cohort | `/admin` (password: `ADMIN_PASSWORD`) |
 | Public check | `/verify` and `/verify/VH-2027-0014` |
 | Certificate PDF | drawn on request by `server/certificate-pdf.js` (never stored, so a corrected name is always current) |
@@ -279,7 +279,7 @@ Anyone can check a certificate at **/verify** (or by scanning its QR code).
 
 | Name | What it is |
 | --- | --- |
-| `DATABASE_URL` | Supabase > Connect > Transaction pooler connection string (port 6543), with your database password in it |
+| `DATABASE_URL` | added automatically when you connect a Neon database in Vercel > Storage |
 | `ADMIN_PASSWORD` | the password for /admin (at least 12 characters) |
 | `ADMIN_SESSION_SECRET` | any random text, at least 32 characters (signs the admin login cookie) |
 | `EXAM_WEBHOOK_SECRET` | any random text; paste the same value into the exam's Apps Script |

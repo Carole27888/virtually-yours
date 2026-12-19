@@ -1,5 +1,5 @@
 -- Certificates for the VA Training.
--- Run this once in Supabase: SQL Editor > New query > paste > Run.
+-- Run this once in your database: Neon > SQL Editor > paste > Run.
 -- Safe to run again: it only creates what is missing.
 
 -- Settings you can change from the admin page (/admin).
@@ -69,7 +69,8 @@ begin
   return 'VH-' || y || '-' || lpad(n::text, 4, '0');
 end $$;
 
--- Lock the tables: Supabase's public API keys get no access at all.
+-- Lock the tables: if the database ever has public API keys (as Supabase does),
+-- they get no access at all.
 -- Only the website's server (DATABASE_URL) can read or write them.
 alter table settings enable row level security;
 alter table exam_attempts enable row level security;
