@@ -18,6 +18,7 @@ export const staticRoutes = {
   pricing: "/pricing",
   about: "/about",
   careers: "/careers",
+  training: "/training",
   blog: "/blog",
   faq: "/faq",
   contact: "/contact",

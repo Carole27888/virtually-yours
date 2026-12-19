@@ -1,0 +1,104 @@
+/**
+ * VA TRAINING PAGE (/training)
+ * --------------------------------------------------------------
+ * All the copy for the training page. Edit the text here and the
+ * page updates. The application form sends to Formspree: paste the
+ * form's link into `forms.training` in src/data/site.js.
+ */
+
+export const trainingHero = {
+  eyebrow: "VA Training · Cohort 1",
+  title: "Become a virtual assistant this January",
+  text: "A practical, beginner-friendly training by Virtually Handled Co.",
+  badges: ["Starts Monday, 11 January 2027", "Only 50 spots"],
+  cta: "Save my spot",
+};
+
+export const forYou = {
+  eyebrow: "Is this for you?",
+  title: "Made for beginners",
+  items: [
+    "You want to work online but don't know where to start",
+    "You've been applying with no replies",
+    "You have no experience and no portfolio yet",
+    "You want real skills, not motivational talk",
+  ],
+};
+
+export const curriculum = {
+  eyebrow: "What you'll learn",
+  title: "Skills clients pay for",
+  items: [
+    "Inbox and calendar management",
+    "The tools VAs use every day",
+    "Talking to clients like a pro",
+    "Building your portfolio in Canva, with samples",
+    "Finding clients and applying the right way",
+  ],
+};
+
+export const format = {
+  eyebrow: "How it works",
+  title: "2 weeks. Real practice.",
+  items: [
+    { icon: "calendar", text: "2 weeks, 10 modules" },
+    { icon: "clock", text: "About 2 hours a day" },
+    { icon: "tasks", text: "Practical tasks, not only theory" },
+    { icon: "award", text: "Optional certificate at the end" },
+  ],
+};
+
+export const talentPool = {
+  eyebrow: "After the training",
+  title: "Join our talent pool",
+  text: "Everyone who completes the training joins the Virtually Handled Co talent pool. When client work comes in, the talent pool is where we look first.",
+};
+
+export const trainer = {
+  eyebrow: "Your trainer",
+  title: "Trained by someone who does the work",
+  text: "Your trainer is an Executive Assistant with 4 years of experience supporting US brands in real estate, coaching, wedding photography and youth basketball.",
+};
+
+export const trainingPrice = {
+  price: "$40",
+  priceLabel: "for the full training",
+  lines: [
+    "Optional certificate: $10",
+    "What you need: a laptop, stable internet and about 2 hours a day",
+    "Only 50 spots in Cohort 1",
+  ],
+  cta: "Save my spot",
+};
+
+export const applyCopy = {
+  title: "Apply for Cohort 1",
+  text: "Fill this in and we will reach out with the next steps. Only 50 spots.",
+  submit: "Apply now",
+  experienceOptions: ["Complete beginner", "Some VA experience", "Already working as a VA"],
+  certificateOptions: ["Yes", "No", "Not sure yet"],
+  success: "Thank you! Your application is in. Tap below to get your payment details on WhatsApp and secure your spot.",
+  whatsappLabel: "Continue on WhatsApp",
+  whatsappUrl:
+    "https://wa.me/254115733862?text=Hi%2C%20I%20just%20applied%20for%20the%20January%20VA%20training%20cohort.",
+  whatsappNote: "We will also contact you on the WhatsApp number you gave us.",
+};
+
+export const trainingFaqs = [
+  { q: "Do I need experience?", a: "No. The training is made for complete beginners." },
+  { q: "Can I do it on my phone?", a: "You need a laptop for the practical tasks." },
+  { q: "When does it start?", a: "Monday, 11 January 2027." },
+  { q: "How long is it?", a: "2 weeks, 10 modules, about 2 hours a day." },
+  { q: "Is the certificate included?", a: "It's optional and costs $10." },
+  {
+    q: "What happens after the training?",
+    a: "You join our talent pool, which we look at first when client work comes in.",
+  },
+  { q: "How do I pay?", a: "Apply using the form, then we send you the payment details on WhatsApp." },
+];
+
+export const careersTrainingBanner = {
+  text: "Cohort 1 of our VA Training starts 11 January. Only 50 spots.",
+  cta: "Learn more",
+  href: "/training",
+};

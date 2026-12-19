@@ -69,6 +69,9 @@ export const site = {
     // Job applications: paste your Google Form link here (the "Send" link, ending in /viewform).
     // While this is a [PLACEHOLDER], the Careers page uses the Formspree form above instead.
     careersGoogleForm: "https://docs.google.com/forms/d/e/1FAIpQLSdJ-UHfLihwc9WnhuolDbHHD0cMxBIvEjwSXTBSLVArJ9rxHA/viewform",
+    // VA Training applications (/training). Replace TRAINING_FORM_ID with your
+    // Formspree form ID, e.g. "https://formspree.io/f/xyzabcde".
+    training: "https://formspree.io/f/[TRAINING_FORM_ID]",
   },
 
   // The main call to action used on every page.
@@ -97,6 +100,7 @@ export const mainNav = [
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
+  { label: "VA Training", href: "/training" },
 ];
 
 export const footerNav = {
@@ -105,6 +109,7 @@ export const footerNav = {
     { label: "How It Works", href: "/how-it-works" },
     { label: "Pricing", href: "/pricing" },
     { label: "Careers", href: "/careers" },
+    { label: "VA Training", href: "/training" },
     { label: "Blog", href: "/blog" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },

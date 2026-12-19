@@ -54,6 +54,14 @@
   --color-ink-900: #232120;
   --color-ink-950: #1a1a1a;
 
+  /* Logo red, used by the VA Training page (#E1262D is brand-500). */
+  --color-brand-50: #fdeeee;
+  --color-brand-100: #fbd5d6;
+  --color-brand-300: #ff6b70;
+  --color-brand-500: #e1262d;
+  --color-brand-600: #c41d24;
+  --color-brand-700: #a3181e;
+
   --color-paper: #f7f3ec;
   --color-paper-200: #efe8dc;
 

@@ -11,6 +11,9 @@ import { isPlaceholder, site } from "../data/site.js";
 import { Icon } from "../lib/icons.jsx";
 import { pageMeta } from "../lib/seo.js";
 import { benefits, careersIntro, requirements, roles } from "../data/careers.js";
+import { careersTrainingBanner } from "../data/training.js";
+import { Container } from "../components/ui/Section.jsx";
+import { Link } from "react-router";
 
 export default function Careers() {
   return (
@@ -23,6 +26,19 @@ export default function Careers() {
           </Button>
         </div>
       </PageHeader>
+
+      {/* VA Training banner */}
+      <div className="border-b border-brand-100 bg-brand-50">
+        <Container className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-semibold text-ink-950">{careersTrainingBanner.text}</p>
+          <Link
+            to={careersTrainingBanner.href}
+            className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-brand-500 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-600"
+          >
+            {careersTrainingBanner.cta}
+          </Link>
+        </Container>
+      </div>
 
       {/* Benefits */}
       <Section>

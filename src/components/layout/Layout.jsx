@@ -23,7 +23,8 @@ function ScrollManager() {
 
 export default function Layout() {
   const { pathname } = useLocation();
-  const hideCta = pathname.startsWith("/contact");
+  // The client "book a call" banner does not fit the contact or training pages.
+  const hideCta = pathname.startsWith("/contact") || pathname.startsWith("/training");
 
   return (
     <>

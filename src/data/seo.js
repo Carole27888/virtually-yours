@@ -40,6 +40,15 @@ export const pageSeo = {
     title: "Remote Virtual Assistant Jobs",
     description: "Join our remote team of virtual assistants, executive assistants and specialists. See open roles, requirements and benefits, and apply online.",
   },
+  training: {
+    title: "VA Training | Virtually Handled Co",
+    fullTitle: true,
+    description: "Beginner-friendly virtual assistant training. 2 weeks, 10 modules, practical tasks. Cohort 1 starts Monday, 11 January 2027. Only 50 spots.",
+    image: "/images/og-training.jpg",
+    imageWidth: 1200,
+    imageHeight: 630,
+    imageAlt: "VA Training by Virtually Handled Co. Cohort 1 starts 11 January 2027",
+  },
   blog: {
     title: "Delegation & Productivity Blog",
     description: "Practical guides for business owners on delegation, working with a virtual assistant, systems and growth. New posts every week.",
