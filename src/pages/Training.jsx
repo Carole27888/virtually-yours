@@ -8,6 +8,7 @@ import { site } from "../data/site.js";
 import { pageMeta } from "../lib/seo.js";
 import {
   applyCopy,
+  certificate,
   curriculum,
   forYou,
   format,
@@ -159,6 +160,24 @@ export default function Training() {
               );
             })}
           </ul>
+        </Container>
+      </section>
+
+      {/* Certificate */}
+      <section className={`${sectionCls} bg-paper-200`}>
+        <Container>
+          <Heading eyebrow={certificate.eyebrow} title={certificate.title} text={certificate.text} />
+          <ol className="mt-10 grid gap-4 md:grid-cols-3">
+            {certificate.steps.map((step, i) => (
+              <Reveal as="li" key={step.title} delay={i * 60} className="card p-6!">
+                <span className="flex size-10 items-center justify-center rounded-full bg-ink-950 font-display font-bold text-white">
+                  {i + 1}
+                </span>
+                <h3 className="mt-5 text-xl font-bold">{step.title}</h3>
+                <p className="mt-2 leading-relaxed text-ink-600">{step.text}</p>
+              </Reveal>
+            ))}
+          </ol>
         </Container>
       </section>
 

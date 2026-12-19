@@ -13,11 +13,11 @@
 export const trainingCourse = {
   name: "Virtual Assistant Training for Beginners",
   description:
-    "A practical, beginner-friendly online virtual assistant training: inbox and calendar management, everyday VA tools, client communication, a Canva portfolio with samples, and how to find clients.",
+    "A practical, beginner-friendly online virtual assistant training: inbox and calendar management, everyday VA tools, client communication, a Canva portfolio with samples, and how to find clients. Ends with a final exam and certificate.",
   startDate: "2027-01-11",
   days: 10,
   hoursPerDay: 2,
-  price: 40,
+  price: 50,
   currency: "USD",
 };
 
@@ -59,7 +59,18 @@ export const format = {
     { icon: "calendar", text: "2 weeks, 10 modules" },
     { icon: "clock", text: "About 2 hours a day" },
     { icon: "tasks", text: "Practical tasks, not only theory" },
-    { icon: "award", text: "Optional certificate at the end" },
+    { icon: "award", text: "Final exam and certificate at the end" },
+  ],
+};
+
+export const certificate = {
+  eyebrow: "Your certificate",
+  title: "Sit the final exam, get certified",
+  text: "The certificate is part of the training, not an extra. It shows clients that you have done the work and learned the skills.",
+  steps: [
+    { title: "Sit the final exam", text: "At the end of your cohort, sit the final exam and receive your certificate." },
+    { title: "Missed it? One free retake", text: "Sit the exam with the next cohort, at no extra cost, and get your certificate." },
+    { title: "Missed both? Book a special exam", text: "Pay a $10 fee and we will set up a special exam for you, then give you your certificate." },
   ],
 };
 
@@ -76,10 +87,10 @@ export const trainer = {
 };
 
 export const trainingPrice = {
-  price: "$40",
+  price: "$50",
   priceLabel: "for the full training",
   lines: [
-    "Optional certificate: $10",
+    "Certificate included when you sit the final exam",
     "What you need: a laptop, stable internet and about 2 hours a day",
     "Only 50 spots in Cohort 1",
   ],
@@ -104,7 +115,14 @@ export const trainingFaqs = [
   { q: "Can I do it on my phone?", a: "You need a laptop for the practical tasks." },
   { q: "When does it start?", a: "Monday, 11 January 2027." },
   { q: "How long is it?", a: "2 weeks, 10 modules, about 2 hours a day." },
-  { q: "Is the certificate included?", a: "It's optional and costs $10." },
+  {
+    q: "Is the certificate included?",
+    a: "Yes. The certificate is part of the training and is included in the $50. You get it when you sit the final exam.",
+  },
+  {
+    q: "What if I miss the final exam?",
+    a: "You get one more chance: sit the exam with the next cohort, at no extra cost, and get your certificate. If you miss that one too, you can pay a $10 fee for a special exam we set up for you, and then get your certificate.",
+  },
   {
     q: "What happens after the training?",
     a: "You join our talent pool, which we look at first when client work comes in.",
