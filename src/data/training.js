@@ -17,7 +17,7 @@ export const trainingCourse = {
   startDate: "2027-01-11",
   days: 10,
   hoursPerDay: 2,
-  price: 50,
+  price: 40,
   currency: "USD",
 };
 
@@ -87,7 +87,7 @@ export const trainer = {
 };
 
 export const trainingPrice = {
-  price: "$50",
+  price: "$40",
   priceLabel: "for the full training",
   lines: [
     "Certificate included when you sit the final exam",
@@ -117,7 +117,7 @@ export const trainingFaqs = [
   { q: "How long is it?", a: "2 weeks, 10 modules, about 2 hours a day." },
   {
     q: "Is the certificate included?",
-    a: "Yes. The certificate is part of the training and is included in the $50. You get it when you sit the final exam.",
+    a: "Yes. The certificate is part of the training and is included in the $40. You get it when you sit the final exam.",
   },
   {
     q: "What if I miss the final exam?",
