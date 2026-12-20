@@ -54,7 +54,7 @@ export const site = {
     instagram: "https://www.instagram.com/virtually_handled_co/",
     facebook: "https://www.facebook.com/people/Virtually-Handled-Co/61596714701938/",
     // linkedin: "[LINKEDIN]", // hidden until we have the link
-    tiktok: "https://www.tiktok.com/@virtuallyyours3",
+    tiktok: "https://www.tiktok.com/@virtuallyhandledco",
     // reddit: "[REDDIT]", // hidden until we have the link
   },
 
