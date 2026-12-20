@@ -25,7 +25,7 @@ export const trainingHero = {
   eyebrow: "VA Training · Cohort 1",
   title: "Become a virtual assistant this January",
   text: "A practical, beginner-friendly training by Virtually Handled Co.",
-  badges: ["Starts Monday, 11 January 2027", "Only 50 spots"],
+  badges: ["Starts Monday, 11 January 2027"],
   cta: "Save my spot",
 };
 
@@ -92,14 +92,13 @@ export const trainingPrice = {
   lines: [
     "Certificate included when you sit the final exam",
     "What you need: a laptop, stable internet and about 2 hours a day",
-    "Only 50 spots in Cohort 1",
   ],
   cta: "Save my spot",
 };
 
 export const applyCopy = {
   title: "Apply for Cohort 1",
-  text: "Fill this in and we will reach out with the next steps. Only 50 spots.",
+  text: "Fill this in and we will reach out with the next steps.",
   submit: "Apply now",
   formNote: "The form opens in a new tab and takes about 2 minutes.",
   alreadyApplied: "Already applied?",
@@ -131,7 +130,7 @@ export const trainingFaqs = [
 ];
 
 export const careersTrainingBanner = {
-  text: "Cohort 1 of our VA Training starts 11 January. Only 50 spots.",
+  text: "Cohort 1 of our VA Training starts 11 January.",
   cta: "Learn more",
   href: "/training",
 };
