@@ -13,6 +13,7 @@ import QRCode from "qrcode";
 // Listed one by one (not built from a variable) so Vercel bundles each file.
 const ASSETS = {
   "playfair-display-latin-400-normal.woff": new URL("./assets/playfair-display-latin-400-normal.woff", import.meta.url),
+  "playfair-display-latin-700-normal.woff": new URL("./assets/playfair-display-latin-700-normal.woff", import.meta.url),
   "playfair-display-latin-600-italic.woff": new URL("./assets/playfair-display-latin-600-italic.woff", import.meta.url),
   "playfair-display-latin-ext-600-italic.woff": new URL("./assets/playfair-display-latin-ext-600-italic.woff", import.meta.url),
   "inter-latin-400-normal.woff": new URL("./assets/inter-latin-400-normal.woff", import.meta.url),
@@ -54,6 +55,7 @@ export async function certificatePdf(cert) {
 
   const embed = (name) => doc.embedFont(read(name), { subset: true });
   const serif = await embed("playfair-display-latin-400-normal.woff");
+  const serifBold = await embed("playfair-display-latin-700-normal.woff");
   const nameLatin = await embed("playfair-display-latin-600-italic.woff");
   const nameExt = await embed("playfair-display-latin-ext-600-italic.woff");
   const sans = await embed("inter-latin-400-normal.woff");
@@ -77,73 +79,91 @@ export async function certificatePdf(cert) {
     return w;
   }
 
-  // Background and frame.
+  // Background, angled corners (echoing the logo) and frame.
+  // drawSvgPath with x 0, y H uses top-left coordinates, like SVG.
+  const svg = (path, opts) => page.drawSvgPath(path, { x: 0, y: H, ...opts });
   page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: PAPER });
-  page.drawRectangle({ x: 22, y: 22, width: W - 44, height: H - 44, borderColor: BLACK, borderWidth: 1.5 });
-  page.drawRectangle({ x: 30, y: 30, width: W - 60, height: H - 60, borderColor: RED, borderWidth: 0.6 });
-  // Red corner accents, echoing the logo's angles.
-  for (const [cx, cy, dx, dy] of [
-    [30, H - 30, 1, -1],
-    [W - 30, H - 30, -1, -1],
-    [30, 30, 1, 1],
-    [W - 30, 30, -1, 1],
-  ]) {
-    page.drawLine({ start: { x: cx, y: cy }, end: { x: cx + 46 * dx, y: cy }, thickness: 3, color: RED });
-    page.drawLine({ start: { x: cx, y: cy }, end: { x: cx, y: cy + 46 * dy }, thickness: 3, color: RED });
-  }
+  svg(`M0 0 H150 L0 150 Z`, { color: BLACK });
+  svg(`M164 0 H178 L0 178 V164 Z`, { color: RED });
+  svg(`M${W} ${H} H${W - 150} L${W} ${H - 150} Z`, { color: BLACK });
+  svg(`M${W - 164} ${H} H${W - 178} L${W} ${H - 178} V${H - 164} Z`, { color: RED });
+  page.drawRectangle({ x: 28, y: 28, width: W - 56, height: H - 56, borderColor: BLACK, borderWidth: 0.8 });
+  page.drawRectangle({ x: 34, y: 34, width: W - 68, height: H - 68, borderColor: RED, borderWidth: 0.5 });
+
+  // Faint logo watermark behind the text.
+  const logo = await doc.embedPng(read("logo.png"));
+  const markH = 300;
+  const markW = (logo.width / logo.height) * markH;
+  page.drawImage(logo, { x: W / 2 - markW / 2, y: H / 2 - markH / 2 - 20, width: markW, height: markH, opacity: 0.04 });
 
   // Logo and agency name.
-  const logo = await doc.embedPng(read("logo.png"));
-  const logoH = 50;
+  const logoH = 46;
   const logoW = (logo.width / logo.height) * logoH;
-  page.drawImage(logo, { x: W / 2 - logoW / 2, y: H - 62 - logoH, width: logoW, height: logoH });
-  text("VIRTUALLY HANDLED CO.", { font: sansBold, size: 9, y: H - 128, spacing: 2.6 });
+  page.drawImage(logo, { x: W / 2 - logoW / 2, y: H - 58 - logoH, width: logoW, height: logoH });
+  text("VIRTUALLY HANDLED CO.", { font: sansBold, size: 9, y: H - 120, spacing: 2.6 });
 
   // Title.
-  text("Certificate of Completion", { font: serif, size: 40, y: H - 190 });
-  page.drawLine({ start: { x: W / 2 - 30, y: H - 208 }, end: { x: W / 2 + 30, y: H - 208 }, thickness: 1.5, color: RED });
+  text("CERTIFICATE", { font: serifBold, size: 44, y: H - 176, spacing: 7 });
+  const sub = "OF COMPLETION";
+  const subW = width(sub, sansBold, 11, 4.5);
+  text(sub, { font: sansBold, size: 11, color: RED, y: H - 200, spacing: 4.5 });
+  for (const dir of [-1, 1]) {
+    const x0 = W / 2 + dir * (subW / 2 + 14);
+    page.drawLine({ start: { x: x0, y: H - 196 }, end: { x: x0 + dir * 60, y: H - 196 }, thickness: 0.8, color: RED });
+  }
 
-  text("THIS CERTIFIES THAT", { font: sans, size: 9.5, color: GREY, y: H - 238, spacing: 2 });
+  text("THIS IS PROUDLY PRESENTED TO", { font: sansBold, size: 9.5, color: GREY, y: H - 238, spacing: 2 });
 
   // Student name: largest size that fits, using the extended font for
   // letters like ũ or ğ, and a plain letter as a last resort.
   const nameRuns = splitRuns(cert.fullName, [nameLatin, nameExt]);
   const runsWidth = (size) => nameRuns.reduce((sum, r) => sum + r.font.widthOfTextAtSize(r.text, size), 0);
-  let nameSize = 46;
-  while (nameSize > 22 && runsWidth(nameSize) > 600) nameSize -= 1;
+  let nameSize = 48;
+  while (nameSize > 22 && runsWidth(nameSize) > 580) nameSize -= 1;
   let nx = W / 2 - runsWidth(nameSize) / 2;
   const nameY = H - 296;
   for (const r of nameRuns) {
     page.drawText(r.text, { x: nx, y: nameY, size: nameSize, font: r.font, color: BLACK });
     nx += r.font.widthOfTextAtSize(r.text, nameSize);
   }
-  page.drawLine({ start: { x: W / 2 - 220, y: nameY - 16 }, end: { x: W / 2 + 220, y: nameY - 16 }, thickness: 0.75, color: LINE });
+  // Rule under the name with a small red diamond in the middle.
+  const ruleY = nameY - 18;
+  page.drawLine({ start: { x: W / 2 - 230, y: ruleY }, end: { x: W / 2 - 8, y: ruleY }, thickness: 0.75, color: LINE });
+  page.drawLine({ start: { x: W / 2 + 8, y: ruleY }, end: { x: W / 2 + 230, y: ruleY }, thickness: 0.75, color: LINE });
+  svg(`M${W / 2} ${H - ruleY - 4} L${W / 2 + 4} ${H - ruleY} L${W / 2} ${H - ruleY + 4} L${W / 2 - 4} ${H - ruleY} Z`, { color: RED });
 
-  text("has successfully completed the", { font: sans, size: 12, color: GREY, y: H - 344 });
-  text(cert.course, { font: sansBold, size: 17, y: H - 370 });
-  text(`Cohort: ${cert.cohort}`, { font: sans, size: 11, color: GREY, y: H - 392 });
+  text("for successfully completing the", { font: sans, size: 12, color: GREY, y: H - 344 });
+  text(cert.course, { font: sansBold, size: 19, y: H - 371 });
+  // Cohort and date in bold, with plain connecting words.
+  const parts = [
+    [cert.cohort, sansBold],
+    [" cohort  ·  Completed on ", sans],
+    [formatDate(cert.completedOn), sansBold],
+  ];
+  const partsW = parts.reduce((sum, [t, f]) => sum + width(t, f, 10.5), 0);
+  let px = W / 2 - partsW / 2;
+  for (const [t, f] of parts) {
+    px += text(t, { font: f, size: 10.5, color: f === sansBold ? BLACK : GREY, x: px, y: H - 393, align: "left" });
+  }
 
-  // Bottom row: signature (left), date (centre), verification (right).
-  const lineY = 112;
-  const sigX = 92;
+  // Bottom row: signature (left), seal (centre), verification (right).
+  const lineY = 104;
+  const sigX = 110;
   const sigW = 190;
   if (existsSync(asset("signature.png"))) {
     const sig = await doc.embedPng(read("signature.png"));
-    const sh = 44;
+    const sh = 62;
     const sw = Math.min(sigW, (sig.width / sig.height) * sh);
     page.drawImage(sig, { x: sigX + sigW / 2 - sw / 2, y: lineY + 4, width: sw, height: sh });
   }
   page.drawLine({ start: { x: sigX, y: lineY }, end: { x: sigX + sigW, y: lineY }, thickness: 0.75, color: BLACK });
-  text("Carole Mutemi", { font: sansBold, size: 11, x: sigX + sigW / 2, y: lineY - 17 });
+  text("Carole Mutemi", { font: sansBold, size: 12, x: sigX + sigW / 2, y: lineY - 17 });
   text("Founder, Virtually Handled Co", { font: sans, size: 9.5, color: GREY, x: sigX + sigW / 2, y: lineY - 31 });
 
-  const dateX = W / 2;
-  text(formatDate(cert.completedOn), { font: sansBold, size: 12, x: dateX, y: lineY + 8 });
-  page.drawLine({ start: { x: dateX - 85, y: lineY }, end: { x: dateX + 85, y: lineY }, thickness: 0.75, color: BLACK });
-  text("Date of completion", { font: sans, size: 9.5, color: GREY, x: dateX, y: lineY - 17 });
+  drawSeal(svg, text, { cx: W / 2, cy: H - 112, year: String(cert.completedOn).slice(0, 4), sans, sansBold });
 
-  const qrSize = 74;
-  const qrX = W - 92 - qrSize;
+  const qrSize = 70;
+  const qrX = 604;
   const qrY = 62;
   const qrPng = await QRCode.toBuffer(cert.verifyUrl, {
     type: "png",
@@ -154,12 +174,36 @@ export async function certificatePdf(cert) {
   });
   page.drawImage(await doc.embedPng(qrPng), { x: qrX, y: qrY, width: qrSize, height: qrSize });
   const tx = qrX - 12;
-  text("CERTIFICATE ID", { font: sans, size: 7.5, color: GREY, x: tx, y: qrY + 52, align: "right", spacing: 1.2 });
-  text(cert.id, { font: sansBold, size: 12, x: tx, y: qrY + 35, align: "right" });
-  text("Scan or visit", { font: sans, size: 8, color: GREY, x: tx, y: qrY + 16, align: "right" });
-  text(cert.verifyUrl.replace(/^https?:\/\/(www\.)?/, ""), { font: sans, size: 8, color: RED, x: tx, y: qrY + 5, align: "right" });
+  text("CERTIFICATE ID", { font: sansBold, size: 7.5, color: GREY, x: tx, y: qrY + 50, align: "right", spacing: 1.2 });
+  text(cert.id, { font: sansBold, size: 13, x: tx, y: qrY + 33, align: "right" });
+  text("Scan the code or check it at", { font: sans, size: 8, color: GREY, x: tx, y: qrY + 14, align: "right" });
+  text("virtuallyhandledco.com/verify", { font: sansBold, size: 8, color: RED, x: tx, y: qrY + 3, align: "right" });
 
   return doc.save();
+}
+
+/** Red rosette seal with ribbon tails. cy is measured from the top, like SVG. */
+function drawSeal(svg, text, { cx, cy, year, sans, sansBold }) {
+  const DARK_RED = rgb(163 / 255, 24 / 255, 30 / 255); // #A3181E
+  // Ribbon tails.
+  svg(`M${cx - 26} ${cy + 20} L${cx - 40} ${cy + 72} L${cx - 27} ${cy + 63} L${cx - 18} ${cy + 76} L${cx - 6} ${cy + 26} Z`, { color: DARK_RED });
+  svg(`M${cx + 26} ${cy + 20} L${cx + 40} ${cy + 72} L${cx + 27} ${cy + 63} L${cx + 18} ${cy + 76} L${cx + 6} ${cy + 26} Z`, { color: DARK_RED });
+  // Scalloped edge: a star with many short points.
+  const points = 36;
+  let d = "";
+  for (let i = 0; i < points * 2; i++) {
+    const r = i % 2 ? 40 : 44;
+    const a = (Math.PI * i) / points;
+    d += `${i ? "L" : "M"}${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)} `;
+  }
+  svg(d + "Z", { color: RED });
+  const circle = (r) => `M${cx - r} ${cy} A${r} ${r} 0 1 0 ${cx + r} ${cy} A${r} ${r} 0 1 0 ${cx - r} ${cy} Z`;
+  svg(circle(34), { borderColor: PAPER, borderWidth: 0.8 });
+  svg(circle(30), { borderColor: PAPER, borderWidth: 0.4 });
+  const y = H - cy; // back to PDF coordinates for text
+  text("CERTIFIED", { font: sansBold, size: 7.5, color: PAPER, x: cx, y: y + 6, spacing: 1.2 });
+  text(year, { font: sansBold, size: 13, color: PAPER, x: cx, y: y - 9 });
+  text("VA TRAINING", { font: sans, size: 5.5, color: PAPER, x: cx, y: y - 18, spacing: 0.8 });
 }
 
 /** Splits text into runs drawable by the first font that has each letter. */
