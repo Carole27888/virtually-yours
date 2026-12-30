@@ -33,7 +33,7 @@ List your new clients and how each one found you. Referrals, social media, your 
 
 ## 5. Where did my time actually go?
 
-Look back through your calendar for a few typical weeks. How much time went on client work, and how much on admin, email, scheduling and chasing things? For many business owners, this question is the most revealing. The admin often takes far more time than expected.
+Look back through your calendar for a few typical weeks. How much time went on client work, and how much on admin, email, scheduling and chasing things? For many business owners, this question is the most revealing. The admin often takes far more time than expected. We look at what that really costs in [the real cost of doing everything yourself](/blog/the-real-cost-of-doing-everything-yourself).
 
 ## 6. What did I keep putting off?
 
@@ -41,7 +41,7 @@ Every business has tasks that roll over from week to week. Updating the website,
 
 ## 7. Which systems worked, and which broke?
 
-Think about how your business runs. Which processes made life easier? Which ones caused mistakes, delays or stress? Perhaps your booking process worked smoothly but your inbox regularly got out of control. Note what to keep and what to fix.
+Think about how your business runs. Which processes made life easier? Which ones caused mistakes, delays or stress? Perhaps your booking process worked smoothly but your inbox regularly got out of control. Note what to keep and what to fix. If email was the problem, [an inbox system your assistant can run](/blog/an-inbox-system-your-assistant-can-run) is a good place to start.
 
 ## 8. How did my finances look?
 
@@ -68,11 +68,26 @@ Now bring it together. Based on everything above, write down:
 
 Keep it focused. Three changes you actually make are worth far more than a long list you forget by February.
 
+## Review the year with your team
+
+If you work with a team or an assistant, ask them a few questions too. They often see things you miss:
+
+- What slowed you down most this year?
+- Which tasks or processes felt unclear?
+- What would you change if it were up to you?
+- Where could we save time or avoid mistakes?
+
+Their answers can point to quick wins, like a missing template, a confusing process or a tool nobody uses. It also shows your team that their view matters, which builds trust for the year ahead.
+
 ## Turn your answers into a plan
 
 Once you have your answers, pick the most important change and make a plan for the first quarter. For example, if question five showed that admin is taking up much of your week, your first goal might be to hand off your inbox and scheduling by the end of January.
 
 Put the first step in your calendar. A plan without a date is a wish.
+
+## Keep it simple
+
+You do not need a long report. A page of honest notes is enough. Set aside an hour somewhere quiet, away from your inbox, and write your answers by hand or in a single document. The aim is clarity, not perfection. Keep your notes somewhere easy to find, because they become the starting point for next year's review.
 
 ## Make it a habit
 

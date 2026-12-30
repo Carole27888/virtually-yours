@@ -21,11 +21,14 @@ export const trainingCourse = {
   currency: "USD",
 };
 
+/** The fee in one line, used wherever the price is mentioned. */
+export const feeSummary = "$40, or 2 instalments of $20";
+
 export const trainingHero = {
   eyebrow: "VA Training · Cohort 1",
   title: "Become a virtual assistant this January",
   text: "A practical, beginner-friendly training by Virtually Handled Co.",
-  badges: ["Starts Monday, 11 January 2027"],
+  badges: ["Starts Monday, 11 January 2027", feeSummary],
   cta: "Save my spot",
 };
 
@@ -87,12 +90,24 @@ export const trainer = {
 };
 
 export const trainingPrice = {
-  price: "$40",
-  priceLabel: "for the full training",
+  options: [
+    {
+      title: "Pay in full",
+      price: "$40",
+      text: "Pay once and you're all set.",
+    },
+    {
+      title: "Pay in 2 instalments",
+      price: "$20 + $20",
+      text: "$20 to reserve your spot before 11 January, then $20 before week 2 starts (18 January).",
+      note: "Your certificate and talent pool place are issued once the full $40 is paid.",
+    },
+  ],
   lines: [
     "Certificate included when you sit the final exam",
     "What you need: a laptop, stable internet and about 2 hours a day",
   ],
+  paymentNote: "Payment details are shared on WhatsApp after you apply.",
   cta: "Save my spot",
 };
 
@@ -116,7 +131,11 @@ export const trainingFaqs = [
   { q: "How long is it?", a: "2 weeks, 10 modules, about 2 hours a day." },
   {
     q: "Is the certificate included?",
-    a: "Yes. The certificate is part of the training and is included in the $40. You get it when you sit the final exam.",
+    a: `Yes. The certificate is part of the training and is included in the fee (${feeSummary}).`,
+  },
+  {
+    q: "When do I get my certificate?",
+    a: "After you pass the final exam and your full fee is paid.",
   },
   {
     q: "What if I miss the final exam?",
@@ -125,6 +144,10 @@ export const trainingFaqs = [
   {
     q: "What happens after the training?",
     a: "You join our talent pool, which we look at first when client work comes in.",
+  },
+  {
+    q: "Can I pay in instalments?",
+    a: "Yes. Pay $20 to reserve your spot before 11 January, and the remaining $20 before week 2 starts on 18 January.",
   },
   { q: "How do I pay?", a: "Apply using the form, then we send you the payment details on WhatsApp." },
 ];

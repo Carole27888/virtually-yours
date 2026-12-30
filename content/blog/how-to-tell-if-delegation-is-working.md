@@ -63,7 +63,7 @@ If several of these signs are missing, do not give up on delegation. Usually the
 
 ### Clarify the instructions
 
-Many issues come from unclear expectations. Review the guides for each task. Are the steps clear? Is it obvious what a good result looks like? Update them together with your assistant.
+Many issues come from unclear expectations. Review the guides for each task, using our tips on [how to write an SOP your virtual assistant can follow](/blog/how-to-write-an-sop-your-va-can-follow). Are the steps clear? Is it obvious what a good result looks like? Update them together with your assistant.
 
 ### Reduce the scope temporarily
 
@@ -75,7 +75,18 @@ Talk openly with your assistant about what is and is not working. Ask what would
 
 ### Check the fit
 
-Occasionally the person is not the right match for the work. That is not a failure, it happens. If you work with a managed agency, they can help address it or arrange a better match. If you hired independently, it may be time to look again.
+Occasionally the person is not the right match for the work. That is not a failure, it happens. If you work with a managed agency, they can help address it or arrange a better match. If you hired independently, it may be time to look again. Our comparison of a [freelancer, virtual assistant or managed agency](/blog/freelancer-virtual-assistant-or-managed-agency) can help you decide what to try next.
+
+## Questions to ask your assistant
+
+Delegation works both ways. Once a month, ask your assistant:
+
+- Which tasks feel clear, and which feel confusing?
+- Is there anything you are waiting on from me?
+- Which task takes longer than it should, and why?
+- What would you like to take on next?
+
+Good assistants often spot better ways of working. Asking these questions regularly turns your assistant from someone who completes tasks into a partner who improves how your business runs.
 
 ## A simple monthly check
 

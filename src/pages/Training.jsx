@@ -1,4 +1,4 @@
-import { Award, CalendarDays, Check, ChevronDown, Clock, ExternalLink, ListChecks, Users } from "lucide-react";
+import { Award, CalendarDays, Check, ChevronDown, Clock, ExternalLink, ListChecks, Tag } from "lucide-react";
 import Seo from "../components/Seo.jsx";
 import Reveal from "../components/ui/Reveal.jsx";
 import { Container } from "../components/ui/Section.jsx";
@@ -94,7 +94,7 @@ export default function Training() {
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-200 sm:text-xl">{trainingHero.text}</p>
             <ul className="mt-8 flex flex-wrap gap-3">
               {trainingHero.badges.map((badge, i) => {
-                const BadgeIcon = i === 0 ? CalendarDays : Users;
+                const BadgeIcon = i === 0 ? CalendarDays : Tag;
                 return (
                   <li
                     key={badge}
@@ -197,23 +197,39 @@ export default function Training() {
       {/* Pricing */}
       <section className={`${sectionCls} bg-paper-200`}>
         <Container>
-          <Reveal className="mx-auto max-w-lg overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-ink-200">
-            <div className="bg-ink-950 px-6 py-8 text-center sm:px-10">
-              <p className="text-white">
-                <span className="block font-display text-6xl font-extrabold">{trainingPrice.price}</span>
-                <span className="mt-2 block text-lg text-ink-200">{trainingPrice.priceLabel}</span>
-              </p>
-            </div>
-            <div className="px-6 py-8 sm:px-10">
-              <ul className="space-y-4">
-                {trainingPrice.lines.map((line) => (
-                  <li key={line} className="flex gap-3">
-                    <Check className="mt-0.5 size-5 shrink-0 text-brand-600" strokeWidth={3} aria-hidden="true" />
-                    <span className="text-ink-800">{line}</span>
-                  </li>
-                ))}
-              </ul>
-              <SpotButton className="mt-8 w-full">{trainingPrice.cta}</SpotButton>
+          <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
+            {trainingPrice.options.map((option, i) => (
+              <Reveal
+                key={option.title}
+                delay={i * 80}
+                className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-xl ring-1 ring-ink-200"
+              >
+                <div className="bg-ink-950 px-6 py-8 text-center sm:px-8">
+                  <h2 className="eyebrow text-brand-300">{option.title}</h2>
+                  <p className="mt-3 font-display text-5xl font-extrabold text-white sm:text-6xl">{option.price}</p>
+                </div>
+                <div className="flex flex-1 flex-col px-6 py-6 text-center sm:px-8">
+                  <p className="text-lg leading-relaxed text-ink-800">{option.text}</p>
+                  {option.note && <p className="mt-4 text-sm leading-relaxed text-ink-600">{option.note}</p>}
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mx-auto mt-8 max-w-4xl rounded-3xl bg-white px-6 py-8 ring-1 ring-ink-200 sm:px-10">
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {trainingPrice.lines.map((line) => (
+                <li key={line} className="flex gap-3">
+                  <Check className="mt-0.5 size-5 shrink-0 text-brand-600" strokeWidth={3} aria-hidden="true" />
+                  <span className="text-ink-800">{line}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 flex items-center justify-center gap-2 text-center font-semibold text-ink-950">
+              <WhatsAppIcon className="size-5 shrink-0" />
+              {trainingPrice.paymentNote}
+            </p>
+            <div className="mt-6 text-center">
+              <SpotButton className="w-full sm:w-auto">{trainingPrice.cta}</SpotButton>
             </div>
           </Reveal>
         </Container>

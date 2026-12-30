@@ -17,7 +17,7 @@ The last few days of December are a good time to decide what you will not be doi
 
 Email is usually the biggest daily drain on a business owner's time. Having someone sort, answer and summarise your inbox can give you back a large part of every day.
 
-**To get it ready:** write a short reply guide with your tone, common answers and topics that need you. Set up folders or labels for sorting.
+**To get it ready:** write a short reply guide with your tone, common answers and topics that need you. Set up folders or labels for sorting. Our guide to [an inbox system your assistant can run](/blog/an-inbox-system-your-assistant-can-run) shows you how.
 
 ## 2. Your calendar and scheduling
 
@@ -29,7 +29,7 @@ Booking calls, rescheduling, sending reminders and preparing meeting notes all a
 
 New year, new inquiries. Many potential clients reach out in January as they make plans for the year. Fast replies and consistent follow-up can make a real difference to how many become clients.
 
-**To get it ready:** save templates for your first reply and follow-ups, and decide on your follow-up timing. Make sure your leads are in one place, such as a simple CRM.
+**To get it ready:** save templates for your first reply and follow-ups, and decide on your follow-up timing. Make sure your leads are in one place, such as [a simple CRM](/blog/a-simple-crm-setup-for-small-businesses).
 
 ## 4. Social media posting
 
@@ -65,11 +65,26 @@ Starting the year with clean, up-to-date records makes everything easier. An ass
 
 Looking at this list, it might be tempting to hand all of it over on the first day of January. A better approach is to choose two or three tasks to start, get them running smoothly and add more over the following weeks. You will build trust faster and avoid the confusion of too many changes at once.
 
-A good starting combination for many business owners is inbox management, calendar scheduling and lead follow-up. Together, they often free up the most time and have a direct effect on income.
+A good starting combination for many business owners is inbox management, calendar scheduling and lead follow-up. Together, they often free up the most time and have a direct effect on income. For more help choosing, read [what to delegate first](/blog/what-to-delegate-first).
+
+## Brief your assistant before the year starts
+
+A short briefing before January makes the first weeks much smoother. Share:
+
+- Your main goals for the first three months of the year
+- The tasks you are handing off, with any written instructions
+- Access to the tools they need, shared safely through a password manager
+- How and when you will check in, such as a daily message and a weekly call
+
+Then plan a calm first week, with a few clear tasks rather than everything at once. Our guide to [your first week with a new virtual assistant](/blog/your-first-week-with-a-new-virtual-assistant) walks through it day by day.
 
 ## Keep what matters most
 
 Delegation is not about stepping away from your business. It is about spending your time where it counts. Keep the client relationships, the creative work, the strategy and the decisions. Hand off the rest.
+
+## What if you are not ready to hire yet?
+
+Even if you are not ready to bring in help this month, the preparation is still worth doing. Writing down your tasks, templates and processes makes your own January easier, and means you can hand things off quickly the moment you are ready.
 
 ## A quick pre-January checklist
 
